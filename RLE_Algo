@@ -1,0 +1,49 @@
+import re
+
+def rle_encode(data):
+    if not data:
+        return ""
+    
+    # create list to hold : [w4, a3, d1, e1, x6]
+    encode = []
+    count = 1 # w[1], w[0] ---> count += 1
+    
+    for i in range(1, len(data)): # 1 to 13
+         if data[i] == data[i - 1]:
+             count += 1
+         else:
+             encode.append(data[i - 1] + str(count))
+             count = 1
+             
+    encode.append(data[- 1] + str(count))    
+    return ''.join(encode)
+
+
+
+def rle_decode(data):
+    if not data:
+        return ""
+    
+    #w4a3d1e1x6
+   
+    
+    original_str = ''
+    
+    decode = re.split(r'(?<=\d)', data)
+     # decode = ['w4', 'a3', 'd1', 'e1', 'x6','']
+     
+    for item in decode:
+        #wwwwaaadexxxxxx
+        #item = 'd1'
+        if item != '':
+            middle = len(item) // 2  # ['d', '1'] , :middle = d, middle: = 1
+            original_str += (item[:middle] * int(item[middle:])) # '' + 'wwwww' + 'aaa' + 'd' + 'e' + 'xxxxxx'
+    
+    return original_str
+
+input_string = 'wwwwaaadexxxxxx'
+compressed = rle_encode(input_string)
+print('Conmpressed : ', compressed)
+print('\nDecompressed  : ', rle_decode(compressed))
+
+#wwwwaaadexxxxxx
